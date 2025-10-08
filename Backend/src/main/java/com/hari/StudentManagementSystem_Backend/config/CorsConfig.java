@@ -1,6 +1,7 @@
 package com.hari.StudentManagementSystem_Backend.config;
 
 
+	import org.springframework.beans.factory.annotation.Value;
 	import org.springframework.context.annotation.Bean;
 	import org.springframework.context.annotation.Configuration;
 	import org.springframework.web.servlet.config.annotation.CorsRegistry;
@@ -8,19 +9,25 @@ package com.hari.StudentManagementSystem_Backend.config;
 
 	@Configuration
 	public class CorsConfig {
-	    @Bean
-	    public WebMvcConfigurer corsConfigurer() {
-	        return new WebMvcConfigurer() {
-	            @Override
-	            public void addCorsMappings(CorsRegistry registry) {
-	                registry.addMapping("/**")
-	                        .allowedOrigins("http://localhost:5173") // Allow frontend URL
-	                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Allowed HTTP methods
-	                        .allowedHeaders("*") // Allow all headers
-	                        .allowCredentials(true); // Allow sending cookies or authentication headers
-	            }
-	        };
-	    }
+		@Value("${cors.allowed.origins}")
+		private String corsAllowedOrigins;
+
+		@Bean
+		public WebMvcConfigurer corsConfigurer() {
+			// Split comma-separated origins into an array
+			String[] allowedOrigins = corsAllowedOrigins.split("\s*,\s*");
+
+			return new WebMvcConfigurer() {
+				@Override
+				public void addCorsMappings(CorsRegistry registry) {
+					registry.addMapping("/**")
+							.allowedOrigins(allowedOrigins)
+							.allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+							.allowedHeaders("*")
+							.allowCredentials(true);
+				}
+			};
+		}
 	}
 
 
