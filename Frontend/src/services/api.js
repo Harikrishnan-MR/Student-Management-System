@@ -1,11 +1,14 @@
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL;
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+
+// Helpful for debugging — remove or comment out in production
+console.debug("API base URL:", API_BASE_URL);
 
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: { "Content-Type": "application/json" },
-  withCredentials: true, 
+  withCredentials: true,
 });
 
 export default api;
@@ -24,12 +27,11 @@ export const resetPassword = (userData) => api.post("/auth/reset-password", user
 
 export const checkAuthStatus = async () => {
   try {
-    const response = await axios.get("http://localhost:8080/auth/status", {
-      withCredentials: true
-    });
+    const response = await api.get("/auth/status");
     return response.data;
   } catch (error) {
-    return { authenticated: false }; 
+    console.warn("checkAuthStatus failed:", error?.response?.status, error?.message);
+    return { authenticated: false };
   }
 };
 

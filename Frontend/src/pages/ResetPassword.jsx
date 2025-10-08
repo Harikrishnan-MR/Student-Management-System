@@ -25,8 +25,8 @@ const ResetPassword = () => {
   };
 
   return (
-    <>
-    <div>
+  <>
+  <div>
       <h2>Reset Password</h2>
       {message && <p>{message}</p>}
       <form onSubmit={handleSubmit}>

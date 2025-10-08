@@ -22,8 +22,8 @@ const Students = () => {
   };
 
   return (
-    <>
-    <div className="students-container">
+  <>
+  <div className="students-container">
       <h2>Student List</h2>
       <button className="add-student-btn" onClick={() => navigate("/students/add")}>➕ Add Student</button>
       <div className="students-table-container">

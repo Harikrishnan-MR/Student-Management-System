@@ -67,7 +67,7 @@ const StudentForm = () => {
 
   return (
     <>
-    <div>
+    <div className="student-form-container">
       <h2>{id ? "Edit Student" : "Add Student"}</h2>
       <form onSubmit={handleSubmit}>
         <label>ID:</label>

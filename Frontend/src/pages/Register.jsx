@@ -26,8 +26,8 @@ const Register = () => {
   };
 
   return (
-    <>
-    <div className="register-page">
+  <>
+  <div className="register-page">
       <div className="register-container">
         <h2>Register</h2>
         {message && <p>{message}</p>}

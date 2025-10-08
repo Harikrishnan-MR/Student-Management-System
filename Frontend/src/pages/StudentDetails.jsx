@@ -42,8 +42,8 @@ const StudentDetail = () => {
   };
 
   return (
-    <>
-    <div className="student-detail-container">
+  <>
+  <div className="student-detail-container">
       <h2>Student Details</h2>
       {student ? (
         <div ref={pdfRef} className="student-info">
