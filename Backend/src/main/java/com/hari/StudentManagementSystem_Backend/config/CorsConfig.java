@@ -14,7 +14,7 @@ package com.hari.StudentManagementSystem_Backend.config;
 
 		@Bean
 		public WebMvcConfigurer corsConfigurer() {
-			// Split comma-separated origins into an array
+			
 			String[] allowedOrigins = corsAllowedOrigins.split("\s*,\s*");
 
 			return new WebMvcConfigurer() {
